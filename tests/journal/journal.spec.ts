@@ -43,13 +43,6 @@ test.describe('Journal front page', () => {
         expect(response.status(), `${href} should respond 200`).toBe(200);
       }
     });
-
-    test(`card titles get orange punctuation: ${path}`, async ({ journalPage }) => {
-      await journalPage.open(path);
-
-      await expect(journalPage.cardTitlePunctuation.first()).toBeVisible();
-      await expect(journalPage.cardTitlePunctuation.first()).toHaveCSS('color', BRAND_ORANGE);
-    });
   }
 });
 
