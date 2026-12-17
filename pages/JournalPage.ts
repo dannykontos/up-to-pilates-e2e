@@ -2,9 +2,9 @@ import type { Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 /**
- * The Journal "front page" (newspaper layout) and its articles. Cards come
- * from an automatic Elementor loop, so tests key off the stable `fp-*` /
- * `ja-*` global classes rather than any particular article.
+ * The Journal "front page" (newspaper layout, `zz-*` global classes) and its
+ * articles (`jb-*` layout since 11.12.2026). Tests key off those classes
+ * rather than any particular article.
  */
 export class JournalPage extends BasePage {
   constructor(page: Page) {
@@ -15,27 +15,27 @@ export class JournalPage extends BasePage {
     await this.goto(path);
   }
 
-  /** One link per article card in the loop (the lead story included). */
+  /** One link per story headline on the front page (the lead story included). */
   get cardLinks() {
-    return this.page.locator('a:has(.fp-h2)');
+    return this.page.locator('.zz-head a');
   }
 
-  /** Card titles get their punctuation wrapped in orange spans by a header script. */
-  get cardTitlePunctuation() {
-    return this.page.locator('.fp-h2 .upt-punct');
+  /** The headline blocks those links sit in; their width shows the column layout. */
+  get storyHeadlines() {
+    return this.page.locator('.zz-head:has(a)');
   }
 
   get articleTitle() {
-    return this.page.locator('h1.ja-title');
+    return this.page.locator('h1.jb-title');
   }
 
-  /** Orange punctuation inside the article H1, authored as <span>/<em>. */
+  /** Orange punctuation inside the article H1, authored as <span>. */
   get articleTitlePunctuation() {
-    return this.articleTitle.locator('span, em');
+    return this.articleTitle.locator('span');
   }
 
   get articleLead() {
-    return this.page.locator('.ja-lead');
+    return this.page.locator('.jb-lead');
   }
 
   get bylineLink() {

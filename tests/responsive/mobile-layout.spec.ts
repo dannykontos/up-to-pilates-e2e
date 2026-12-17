@@ -31,7 +31,11 @@ test.describe('Mobile layout / no sideways scroll', () => {
 
 test.describe('Mobile layout / header', () => {
   for (const path of [routes.ro.home, routes.en.home]) {
-    test(`menu, booking button and language switch are reachable: ${path}`, async ({ homePage, navigation, languageSwitcher }) => {
+    test(`menu, booking button and language switch are reachable: ${path}`, async ({
+      homePage,
+      navigation,
+      languageSwitcher,
+    }) => {
       await homePage.goto(path);
 
       const { menuToggle } = navigation;
@@ -46,7 +50,9 @@ test.describe('Mobile layout / header', () => {
 
       await navigation.openMobileMenuIfCollapsed();
       // The panel opens with a short transition, so poll instead of checking once.
-      await expect.poll(() => navigation.isLinkVisible('journal'), { message: 'Journal should be in the mobile menu' }).toBe(true);
+      await expect
+        .poll(() => navigation.isLinkVisible('journal'), { message: 'Journal should be in the mobile menu' })
+        .toBe(true);
       await expect(languageSwitcher.toggle).toBeVisible();
     });
   }
@@ -59,9 +65,9 @@ test.describe('Mobile layout / Journal', () => {
       await expect(journalPage.cardLinks.first()).toBeVisible();
 
       const viewport = page.viewportSize()!;
-      const cards = await boxesOf(journalPage.cardLinks);
+      const cards = await boxesOf(journalPage.storyHeadlines);
       expect(cards.length).toBeGreaterThan(1);
-      // Every card spans most of the screen, i.e. no two cards share a row.
+      // Every headline spans most of the screen, i.e. no two stories share a row.
       expect(cards.filter((c) => c.width < viewport.width * 0.7)).toEqual([]);
     });
   }
